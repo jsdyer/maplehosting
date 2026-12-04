@@ -1,13 +1,18 @@
 {
   "id": "maplehosting",
   "title": "Maple Hosting Index",
-  "description": "A dated sample of .ca domains, observed through DNS. Explore the networks and estimated countries behind their public addresses.",
+  "description": "Compare the networks behind ranked .ca names, universities and public services. Inspect DNS answers and see which addresses, networks and country estimates changed.",
   "category": "liminal-tools",
   "tags": [
     "maplehosting",
     "liminal-tools",
     "public data",
-    "history"
+    "history",
+    "Canadian hosting",
+    "IPv6",
+    "DNS",
+    "ASN",
+    "data residency"
   ],
   "icon": "history",
   "url": "/maplehosting/",
@@ -16,7 +21,7 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "Monthly DNS, ASN and IP-country observations for 100 .ca domains from a dated Tranco list.",
+    "detail": "Monthly Google DNS, RIPE RIS and DB-IP Country Lite observations for ranked Tranco names and selected Canadian hosts.",
     "cadence": "Monthly"
   }
 }

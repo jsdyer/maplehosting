@@ -1,0 +1,10 @@
+{
+  "ranked_limit": 350,
+  "additional": {
+    "National institutions": ["canada.ca", "gc.ca", "canadapost-postescanada.ca", "bankofcanada.ca", "cira.ca", "cbc.ca"],
+    "Provincial and territorial portals": ["gov.bc.ca", "alberta.ca", "saskatchewan.ca", "gov.mb.ca", "ontario.ca", "quebec.ca", "gnb.ca", "novascotia.ca", "princeedwardisland.ca", "gov.nl.ca", "yukon.ca", "gov.nt.ca", "gov.nu.ca"],
+    "Municipal and regional sites": ["vancouver.ca", "tol.ca", "langleycity.ca", "surrey.ca", "victoria.ca", "calgary.ca", "edmonton.ca", "regina.ca", "saskatoon.ca", "winnipeg.ca", "toronto.ca", "ottawa.ca", "montreal.ca", "fredericton.ca", "halifax.ca", "charlottetown.ca", "stjohns.ca", "whitehorse.ca", "yellowknife.ca", "iqaluit.ca"],
+    "Universities": ["ubc.ca", "sfu.ca", "uvic.ca", "ualberta.ca", "usask.ca", "umanitoba.ca", "utoronto.ca", "mcgill.ca", "unb.ca", "dal.ca", "smu.ca", "upei.ca", "mun.ca"],
+    "Internet community": ["canarie.ca", "vanix.ca", "torix.ca", "vcn.bc.ca", "chebucto.ns.ca", "coolcode.ca"]
+  }
+}

@@ -1,28 +1,40 @@
 # Maple Hosting Index
 
-A dated sample of .ca domains, observed through DNS. Explore the networks and estimated countries behind their public addresses.
+Compare the networks behind ranked .ca names, universities and public services. Inspect DNS answers and see which addresses, networks and country estimates changed.
 
 Open https://coolcode.ca/maplehosting/
 
 <!-- coolcode:guide -->
-Compare the first 100 .ca domains in a dated Tranco ranking. Open a domain for A/AAAA answers, origin ASNs and DB-IP Country Lite country estimates. Multiple networks can serve one domain, so shares may overlap.
+Start with the university group or inspect canada.ca. Compare two captures, separate rank changes from address and origin-network changes, and trace a name through earlier samples. Open DNS Lens to check current answers. A country estimate cannot establish data residency.
 <!-- /coolcode:guide -->
 
 ## Sources and interpretation
 
-The reproducible sample is the first 100 .ca apex domains by rank in the identified dated Tranco list. A .ca suffix does not prove Canadian ownership, and the sample is not a measure of all Canadian websites.
+The ranked group takes the first configured number of .ca names in the dated Tranco top 100,000. The expanded sample starts with 350 ranked names and additional editorial groups. Earlier captures contain 100 ranked names only. A name in several groups counts once in the full sample. Additional names get a global rank only when present in that downloaded prefix. Some selected names include a subdomain. A .ca suffix cannot establish Canadian ownership. This convenience sample cannot measure all Canadian websites.
 
 A and AAAA answers come from Google DNS-over-HTTPS with EDNS client subnet disabled. Every returned public IP is associated with RIPE RIS origin-AS data and RIPEstat DB-IP Country Lite country estimates. Missing answers and unknown geography stay visible.
 
-An apex DNS answer is not proof of where the browser ultimately loads a website. Redirects, CDNs, anycast, resolver location and dynamic answers can all change the observation. IP geography is not evidence of data residency.
+A DNS answer is not proof of where the browser ultimately loads a website. Redirects, CDNs, anycast, resolver location and dynamic answers can all change the observation. IP geography is not evidence of data residency.
 
 Provider groups are labelled by origin ASN and published network holder. A known CDN-capable network does not prove that a particular domain uses its CDN service. Country/provider counts use distinct domains and can overlap.
+
+## Explore and compare
+
+Open [Canada.ca](https://coolcode.ca/maplehosting/#name=canada.ca) for the latest available evidence or [compare universities](https://coolcode.ca/maplehosting/#f-groups=Universities). In a domain detail, choose another name to compare shared addresses, prefixes, ASNs and estimated countries. Shared view links pin the selected capture, filters and comparison. The group chart keeps other groups visible while one is selected. The change buttons keep all change categories visible. Other filters apply to both. Percentages use matching names in the relevant group. Blue, green, amber and grey segments also carry text counts.
+
+The comparison matches exact names across two chosen captures. New and absent names describe sample membership only. Changes compare sets of public addresses, origin numbers and country codes, plus geography completeness and global rank. Several changes can apply to one name. Missing answers, database revisions, CDN rotation and routing changes can all affect comparisons. DNS status other than success for either query makes geography incomplete in the browser, including older captures. CSV includes previous values. Archive headline counts use the original collector fingerprint and can include rank-only movement.
+
+## Expand or customize
+
+Edit `sample.json`. Set `ranked_limit` to a positive integer and add lowercase .ca hostnames to named arrays under `additional`. Use DNS names without paths. Names are deduplicated across groups. The collector rejects an insufficient ranking prefix, more than 10% failed DNS query pairs, or less than 80% joint network and country coverage of public addresses. Review missing evidence and the generated diff before publishing a manual capture. Keep archived captures intact.
+
+Run the commands below, then `python3 -m http.server 8000 --directory dist`. Test a group, a domain timeline and a CSV. For a local refresh commit the edited configuration, data and new archive file together. Push to main to run the offline build and Pages deployment. Alternatively push configuration changes and run **Data · Collect, check and publish** from Actions to collect immediately. The existing monthly job reads this file automatically.
 
 ## Collection and archive
 
 Schedule: **Monthly** (`23 10 3 * *`, UTC). GitHub schedules are best effort. Scheduled and manual runs collect, validate, commit dated snapshots and deploy. A first code push also collects if no saved dataset exists. Other code pushes rebuild the saved dataset offline.
 
-`data/current.json` contains the latest normalized source records and metadata. `archive/YYYY-MM/*.json.gz` retains distinct captured versions; `data/history.json` lists them. Identical data checks update the check time without manufacturing a change. An initial capture is labelled baseline. Archive data is tracked in Git and does not expire with Actions artifacts. The site has snapshot selection, filtering, source detail, CSV export and an RSS change feed.
+`data/current.json` contains the latest normalized source records and metadata. `archive/YYYY-MM/*.json.gz` retains distinct captured versions; `data/history.json` lists them. Observations include timestamps, so a new capture can have zero substantive changes. An initial capture is labelled baseline. Archive data is tracked in Git and does not expire with Actions artifacts. The site has snapshot selection, filtering, source detail, CSV export and an RSS change feed.
 
 The default build needs no network. Failed source validation does not replace the published dataset. Optional `HEALTHCHECKS_PING_URL` sends start/success/failure pings for collection runs; no accuracy email is implied.
 
@@ -36,7 +48,7 @@ python3 scripts/build.py
 
 ## Privacy
 
-Search and filters are local to the browser; no upstream request is made by filtering. Public data collection runs in GitHub Actions. The shared CoolCode counter records aggregate page opens, without searches or filter values. The explorer and collector run without Cloudflare changes. To enable shared visit counts and private issue reports, add `maplehosting` to the existing `coolcode-visitor-api` Worker’s `toolList` and deploy it, if not already registered. See the [batch setup notes](https://github.com/jsdyer/jsdyer.github.io/blob/main/docs/tier1-tools.md).
+Search and filters run locally. Shared URL fragments include search terms and filters. Opening a source query sends the displayed name or address to that source. DNS Lens receives a prefilled name and waits for a click. Public data collection runs in GitHub Actions. The shared CoolCode counter records aggregate page opens, without searches or filter values. The explorer and collector run without Cloudflare changes. To enable shared visit counts and private issue reports, add `maplehosting` to the existing `coolcode-visitor-api` Worker’s `toolList` and deploy it, if not already registered. See the [batch setup notes](https://github.com/jsdyer/jsdyer.github.io/blob/main/docs/tier1-tools.md).
 
 ## Software and attribution
 

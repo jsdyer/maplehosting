@@ -47,22 +47,9 @@ def ipinfo(ip):
    out['geo_date']=d.get('result_time');out['countries']=sorted({g['country'] for p in d.get('located_resources',[]) for g in p.get('locations',[]) if g.get('country') and g['country']!='?'})
  return out
 def maple():
- meta=fetch('https://tranco-list.eu/api/lists/date/latest')
- # First 100 .ca names are within rank 22,474 in this list; prefix download is equivalent to filtering the full list up to this point.
- url=meta['download'].rsplit('/',1)[0]+'/100000'
- with urllib.request.urlopen(url,timeout=30) as response:lines=response.read(10_000_000).decode().splitlines()
- chosen=[r for r in csv.reader(lines) if len(r)==2 and r[1].lower().endswith('.ca')][:100]
- if len(chosen)!=100:raise ValueError('Top 100k did not contain 100 .ca domains; download full list')
- records=map4(dns,chosen);print('DNS complete',len(records),flush=True)
- ips=sorted({a['ip'] for r in records for a in r['addresses']});networks={r['ip']:r for r in map4(ipinfo,ips)};print('Network lookup complete',len(networks),flush=True)
- asns=sorted({a for n in networks.values() for a in n['asns']})
- def holder(asn):
-  d,error=attempt(f'https://stat.ripe.net/data/as-overview/data.json?resource=AS{asn}');return str(asn), d.get('data',{}).get('holder') if d else None
- holders=dict(map4(holder,asns))
- for r in records:
-  for a in r['addresses']:a.update(networks[a['ip']])
- data={'schema':1,'captured_at':iso(),'source':{'ranking':meta,'downloaded_prefix':url,'selected':len(chosen),'policy':'First 100 .ca domains by rank; DNS apex A and AAAA from Google DoH with ECS disabled. All returned public IPs enriched. A .ca suffix is not proof of a Canadian operator.'},'holders':holders,'records':records,'method':'RIPE RIS origin ASNs; RIPEstat MaxMind GeoLite estimated countries. Unknown countries remain empty, not Canadian. CDN/anycast can make geography misleading. DNS apex does not establish which host serves the actual website.'}
- (ROOT/'maplehosting-fixture.json').write_text(json.dumps(data,separators=(',',':'))+'\n');print('Saved maplehosting-fixture.json',flush=True)
+ # Keep the legacy research entry point on the production sample definition.
+ import maple_source
+ maple_source.main()
 ISPS={577:'Bell Canada',852:'TELUS',812:'Rogers',5645:'TekSavvy',5769:'Videotron',11260:'Eastlink',21949:'Beanfield'}
 def apnic(asn,metric):
  v6=metric=='ipv6'; url=f'https://stats.labs.apnic.net/cgi-bin/json-table{"-v6" if v6 else ""}.pl?x=CA{asn}'

@@ -50,6 +50,14 @@ class BuildTests(unittest.TestCase):
                 self.assertEqual(f'https://coolcode.ca/report/?tool={slug}' in page, enabled)
                 self.assertNotIn("{{", page)
 
+    def test_structured_capture_and_group_links(self):
+        build(self.root)
+        page=(self.root / "dist/index.html").read_text()
+        structured=json.loads(page.split('<script type="application/ld+json">')[1].split('</script>')[0])
+        self.assertEqual(structured['creator']['name'],'Jeffrey Dyer')
+        self.assertTrue(structured['distribution']['contentUrl'].endswith('/data/current.json'))
+        self.assertIn('#f-groups=Tranco+sample',page)
+
     def test_url_matches_tool_id(self):
         self.edit(url="/different/")
         with self.assertRaises(ValueError): metadata(self.root)
