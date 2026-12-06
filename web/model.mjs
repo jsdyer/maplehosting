@@ -50,3 +50,54 @@ export function analyse(rows){
   ],panels:[{title:'Address geography',items:counts(rows,'country_group')},
     {title:'Origin networks',items:counts(rows,'networks')} ]};
 }
+
+// A shared address is a stronger match than a common routed block or network.
+// Match each independently because a lookup can be incomplete.
+export const levels=['ips','prefixes','asns'];
+export function overlap(a,b){
+  return Object.fromEntries(levels.map(k=>[k,a[k].filter(v=>v!=='Unknown'&&b[k].includes(v))]));
+}
+export function neighbours(rows,a){
+  return rows.filter(r=>r.domain!==a.domain).map(r=>({r,match:overlap(a,r)}))
+    .filter(x=>levels.some(k=>x.match[k].length))
+    .sort((x,y)=>y.match.ips.length-x.match.ips.length||y.match.prefixes.length-x.match.prefixes.length||
+      y.match.asns.length-x.match.asns.length||x.r.domain.localeCompare(y.r.domain));
+}
+export const aliases={
+ 'tol.ca':'Township of Langley','langleycity.ca':'City of Langley','utoronto.ca':'University of Toronto',
+ 'iqaluit.ca':'City of Iqaluit','cra-arc.gc.ca':'Canada Revenue Agency CRA',
+ 'ubc.ca':'University of British Columbia','sfu.ca':'Simon Fraser University',
+ 'dal.ca':'Dalhousie University','smu.ca':'Saint Mary’s University',
+ 'revenuquebec.ca':'Revenu Québec','gov.bc.ca':'British Columbia','vcn.bc.ca':'Vancouver Community Network',
+ 'chebucto.ns.ca':'Chebucto Community Net','bankofcanada.ca':'Bank of Canada',
+ 'gc.ca':'Government of Canada','cbc.ca':'Canadian Broadcasting Corporation','cira.ca':'Canadian Internet Registration Authority',
+ 'gov.mb.ca':'Manitoba','gov.nt.ca':'Northwest Territories','gov.nu.ca':'Nunavut',
+ 'gov.nl.ca':'Newfoundland and Labrador','gnb.ca':'New Brunswick','novascotia.ca':'Nova Scotia',
+ 'princeedwardisland.ca':'Prince Edward Island PEI','senecapolytechnic.ca':'Seneca Polytechnic',
+ 'uvic.ca':'University of Victoria','ualberta.ca':'University of Alberta','usask.ca':'University of Saskatchewan',
+ 'umanitoba.ca':'University of Manitoba','mcgill.ca':'McGill University','unb.ca':'University of New Brunswick',
+ 'upei.ca':'University of Prince Edward Island','mun.ca':'Memorial University of Newfoundland',
+ 'vanix.ca':'Vancouver Internet Exchange','torix.ca':'Toronto Internet Exchange','ctvnews.ca':'CTV News'
+};
+const fold=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().trim();
+export function hostname(input){
+  const raw=input.trim();
+  if(!raw||raw.includes('\\')||/^[^/]*@/.test(raw))return '';
+  try{
+    const u=new URL(/^https?:\/\//i.test(raw)?raw:'https://'+raw);
+    const name=u.hostname.replace(/\.$/,'');
+    return !u.username&&!u.password&&name.length<=253&&name.includes('.')&&
+      name.split('.').every(x=>/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(x))?name:'';
+  }catch{return '';}
+}
+export function suggest(rows,input){
+  const host=hostname(input),q=host||fold(input);
+  if(!q)return [];
+  const words=q.split(/\s+/);
+  return rows.map(r=>{
+    const name=r.domain,desc=fold(aliases[name]||'');
+    const score=name===q?0:name===q.replace(/^www\./,'')?1:name.startsWith(q)?2:
+      words.every(w=>(name+' '+desc).includes(w))?3:4;
+    return {name,score};
+  }).filter(x=>x.score<4).sort((x,y)=>x.score-y.score||x.name.localeCompare(y.name)).map(x=>x.name);
+}

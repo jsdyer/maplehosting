@@ -19,3 +19,25 @@ test('distinguish membership, rank and multiple network changes',()=>{
  assert.deepEqual(result.rows.map(r=>r.changes),[['Origin ASN changed','Address changed'],['Rank changed'],['New to sample']]);
  assert.equal(result.absent[0].domain,'gone.ca');
 });
+
+import {hostname,neighbours,overlap,suggest} from '../web/model.mjs';
+test('an exact address outranks a shared block and a shared network',()=>{
+ const a={...row('a.ca'),prefixes:['203.0.113.0/24']};
+ const b={...row('b.ca',2,'203.0.113.2'),prefixes:a.prefixes};
+ const c=row('c.ca',1,'192.0.2.1'),d=row('d.ca',2);
+ const unknown=normalize({...row('empty.ca'),addresses:[]});
+ assert.deepEqual(neighbours([a,b,c,d,unknown],a).map(x=>x.r.domain),['d.ca','b.ca','c.ca']);
+ assert.deepEqual(overlap(a,d),{ips:a.ips,prefixes:[],asns:[]});
+ assert.deepEqual(neighbours([a,b,c,d,unknown],unknown),[]);
+});
+test('URL matching retains the exact host and discards path, search and fragment',()=>{
+ assert.equal(hostname('https://WWW.Example.ca./a?private=1#x'),'www.example.ca');
+ assert.equal(hostname('user:secret@example.ca'),'');
+ assert.equal(hostname('https://joe:secret@example.ca/'),'');
+ assert.equal(hostname('Township of Langley'),'');
+ const sample=['tol.ca','langleycity.ca','revenuquebec.ca','canada.ca'].map(domain=>({domain}));
+ assert.deepEqual(suggest(sample,'Township Langley'),['tol.ca']);
+ assert.deepEqual(suggest(sample,'Revenu Quebec'),['revenuquebec.ca']);
+ assert.deepEqual(suggest(sample,'https://www.canada.ca/page'),['canada.ca']);
+ assert.deepEqual(suggest(sample,'not-in-sample.ca'),[]);
+});

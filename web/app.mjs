@@ -1,3 +1,4 @@
+import {drawPairs} from './pairs.mjs';
 import config from './config.mjs';
 import {counts,csv,filterRows,textValue} from './shared.mjs';
 import {analyse,cohorts,compare,distinct,geography,normalize,percent,phases} from './model.mjs';
@@ -119,7 +120,7 @@ function inspect(r,scroll=true,peer=''){
   const close=button('Close evidence',()=>{selected='';box.hidden=true;box.replaceChildren();$('share').href=view();$('table-caption').scrollIntoView();});
   const back=r.before;
   box.replaceChildren();
-  box.append(close,el('h2',r.domain),link('Link to this evidence',view()),
+  box.append(close,el('h2',r.domain),link('Link to this evidence',view()),link('Find names sharing these addresses ↑','#'+new URLSearchParams({snapshot:snapshot(),left:r.domain})),
     el('p','Observed '+date(r.observed_at)+' · '+r.groups.join(', ')+' · '+r.country_group+'.'),
     el('p',r.rank?'Global rank '+r.rank+' in Tranco '+r.list_id+'.':'Outside the downloaded ranking prefix.'),
     link('Dated Tranco list',r.source_url));
@@ -222,6 +223,8 @@ function clear(){
 }
 async function choose(q=null,changeBase=false){
   const token=++version;
+  const pair=q||new URLSearchParams({left:$('pick-0')?.defaultValue||'',right:$('pick-1')?.defaultValue||''});
+  $('pairs').hidden=true;
   const old=Object.fromEntries(config.facets.map(f=>[f.key,facet(f.key).value]));
   if(!changeBase){
     const earlier=archive.slice(0,archive.findIndex(h=>h.file===snapshot())).reverse();
@@ -250,6 +253,7 @@ async function choose(q=null,changeBase=false){
     for(const note of d.warnings||[])$('notices').append(el('p',note));
     for(const source of d.sources){const li=el('li');li.append(link(source.label,source.url),source.updated?' · '+source.updated:'');$('sources').append(li);}
     refresh();
+    drawPairs(rows,date(capture.captured_at),snapshot(),pair,!!q?.has('left'));
     const target=rows.find(r=>r.domain===q?.get('name'));if(target)inspect(target,true,q.get('peer'));else if(q?.get('name'))$('status').textContent+=' · This name is outside the selected sample.';else if(q?.get('f-groups'))$('results').scrollIntoView();
   }catch(error){if(token===version)$('status').textContent='Could not open this capture. Select another date or reload.';console.error(error);}
 }

@@ -1,7 +1,7 @@
 {
   "id": "maplehosting",
   "title": "Maple Hosting Index",
-  "description": "Compare the networks behind ranked .ca names, universities and public services. Inspect DNS answers and see which addresses, networks and country estimates changed.",
+  "description": "Find Canadian web names that share a public address or network. Compare two sites, follow their neighbours and check what changed in saved DNS answers.",
   "category": "liminal-tools",
   "tags": [
     "maplehosting",
@@ -12,7 +12,13 @@
     "IPv6",
     "DNS",
     "ASN",
-    "data residency"
+    "data residency",
+    "shared IP addresses",
+    "network neighbours",
+    "Fastly",
+    "Cloudflare",
+    "Canadian websites",
+    "Iqaluit"
   ],
   "icon": "history",
   "url": "/maplehosting/",
@@ -23,5 +29,20 @@
     "mode": "snapshot",
     "detail": "Monthly Google DNS, RIPE RIS and DB-IP Country Lite observations for ranked Tranco names and selected Canadian hosts.",
     "cadence": "Monthly"
-  }
+  },
+  "use_cases": [
+    {
+      "path": "examples/iqaluit-toronto/",
+      "title": "Why did Iqaluit and the University of Toronto have the same web addresses?"
+    },
+    {
+      "path": "examples/vancouver-quebec/",
+      "title": "What did Vancouver and Revenu Québec share on the web?"
+    },
+    {
+      "path": "examples/bank-seneca/",
+      "title": "Why did the Bank of Canada and Seneca Polytechnic show three countries?"
+    }
+  ],
+  "project_sitemap": true
 }

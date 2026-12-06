@@ -1,6 +1,6 @@
 export default {
   "title": "Maple Hosting Index",
-  "intro": "Compare the networks behind ranked .ca names, universities and public services. Inspect DNS answers and see which addresses, networks and country estimates changed.",
+  "intro": "Pick a .ca name to see which other sites returned the same internet address. Follow a match to the network behind it, or check today’s answers in DNS Lens.",
   "eyebrow": "CANADIAN DOMAINS / NETWORK OBSERVATIONS",
   "accent": "#41614c",
   "tint": "#e4eee7",

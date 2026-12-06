@@ -15,8 +15,12 @@ SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 def metadata(root=ROOT):
     tool = json.loads((root / "tool.json").read_text(encoding="utf-8"))
     required = {"id", "title", "description", "category", "tags", "icon", "url", "source", "hosting", "access", "data_info"}
-    if not isinstance(tool, dict) or set(tool) != required:
+    if not isinstance(tool, dict) or set(tool) != required | {"use_cases","project_sitemap"}:
         raise ValueError("tool.json has missing or unknown fields")
+    from stories import CASES
+    expected=[{"path":"examples/"+slug+"/","title":title} for slug,title,*_ in CASES]
+    if tool["use_cases"]!=expected or tool["project_sitemap"] is not True:
+        raise ValueError("tool.json must list the published examples and sitemap")
     for key in required - {"tags", "data_info"}:
         if not isinstance(tool[key], str) or not tool[key].strip():
             raise ValueError(f"tool.json: {key} must be a nonempty string")
@@ -76,7 +80,7 @@ def build(root=ROOT):
         index.write_text(page, encoding="utf-8")
         (stage / ".nojekyll").touch()
         from build_data import assemble
-        assemble(root, stage)
+        assemble(root, stage, reporting["{{VISIT_COUNTER}}"])
         if output.exists():
             shutil.rmtree(output)
         shutil.copytree(stage, output)

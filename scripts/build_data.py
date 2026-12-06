@@ -4,7 +4,9 @@ from urllib.parse import urlencode
 from collections import Counter
 from xml.sax.saxutils import escape
 
-def assemble(root,stage):
+from stories import render
+
+def assemble(root,stage,reporting):
     current=validate(json.loads((root/'data/current.json').read_text()))
     history=json.loads((root/'data/history.json').read_text())
     if not history:raise ValueError('Missing archive provenance')
@@ -22,6 +24,7 @@ def assemble(root,stage):
     metadata=json.dumps(structured,ensure_ascii=False).replace('<',r'\u003c')
     index=stage/'index.html'
     html=index.read_text().replace('</head>','<script type="application/ld+json">'+metadata+'</script></head>')
+    html=html.replace('<!-- stories -->',render(root,stage,history,url,reporting))
     groups=Counter(g for r in current['records'] for g in r.get('groups',['Tranco sample']))
     examples=['<a href="#'+urlencode({'f-groups':g})+'">'+escape(g)+' ('+str(n)+')</a>' for g,n in groups.most_common()]
     if any(r['domain']=='canada.ca' for r in current['records']):

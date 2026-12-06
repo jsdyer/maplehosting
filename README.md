@@ -1,11 +1,11 @@
 # Maple Hosting Index
 
-Compare the networks behind ranked .ca names, universities and public services. Inspect DNS answers and see which addresses, networks and country estimates changed.
+Find Canadian web names that share a public address or network. Compare two sites, follow their neighbours and check what changed in saved DNS answers.
 
 Open https://coolcode.ca/maplehosting/
 
 <!-- coolcode:guide -->
-Start with the university group or inspect canada.ca. Compare two captures, separate rank changes from address and origin-network changes, and trace a name through earlier samples. Open DNS Lens to check current answers. A country estimate cannot establish data residency.
+Compare Iqaluit and the University of Toronto, then choose Same network to find CoolCode. Replace either name by typing a domain or pasting a web address. Switch to the saved evidence or open DNS Lens for a fresh lookup. Shared addresses cannot establish common ownership or data residency.
 <!-- /coolcode:guide -->
 
 ## Sources and interpretation
@@ -19,6 +19,12 @@ A DNS answer is not proof of where the browser ultimately loads a website. Redir
 Provider groups are labelled by origin ASN and published network holder. A known CDN-capable network does not prove that a particular domain uses its CDN service. Country/provider counts use distinct domains and can overlap.
 
 ## Explore and compare
+
+Start at [the Iqaluit comparison](https://coolcode.ca/maplehosting/examples/iqaluit-toronto/) for a dated example. The three example articles use the December 4, 2026 archive at 19:43 UTC. Their main links pin that capture so the evidence survives monthly changes. The home comparison starts with the latest capture and uses its entire sample independently of the list filters. Its share link pins both names and the capture.
+
+Each dot marks a returned address. Neighbour counts exclude the selected name and count each other name once per level. The same name can match an exact public address, an identical routed prefix and an origin network number. Missing data can hide matches. Select any neighbour to compare it on the right. Swap the names to explore outward. Surprise me favours pairs with an exact address in common.
+
+The two search fields suggest saved names and a few familiar institution names. Pasting a URL uses only its host for matching. A www host can have different answers from its parent, so a suggested parent needs an explicit selection. For a host outside the sample, the optional DNS Lens link carries only that host in its URL fragment. Select Compare both in DNS Lens to send fresh web queries to the two resolvers. The comparison never looks up typed names automatically.
 
 Open [Canada.ca](https://coolcode.ca/maplehosting/#name=canada.ca) for the latest available evidence or [compare universities](https://coolcode.ca/maplehosting/#f-groups=Universities). In a domain detail, choose another name to compare shared addresses, prefixes, ASNs and estimated countries. Shared view links pin the selected capture, filters and comparison. The group chart keeps other groups visible while one is selected. The change buttons keep all change categories visible. Other filters apply to both. Percentages use matching names in the relevant group. Blue, green, amber and grey segments also carry text counts.
 

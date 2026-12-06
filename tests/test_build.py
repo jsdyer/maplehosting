@@ -58,6 +58,21 @@ class BuildTests(unittest.TestCase):
         self.assertTrue(structured['distribution']['contentUrl'].endswith('/data/current.json'))
         self.assertIn('#f-groups=Tranco+sample',page)
 
+    def test_examples_pin_the_observation_and_offer_latest(self):
+        build(self.root)
+        dist=self.root/'dist'
+        sitemap=(dist/'sitemap.xml').read_text()
+        for case in metadata(self.root)['use_cases']:
+            path=case['path']
+            self.assertIn(path,sitemap)
+            self.assertIn(path,(dist/'index.html').read_text())
+            page=(dist/path/'index.html').read_text()
+            self.assertIn('#snapshot=archive%2F2026-12',page)
+            self.assertIn('#left=',page)
+            self.assertIn('December 4, 2026'.upper(),page)
+            self.assertIn('/assets/tool-metrics.js',page)
+        self.assertIn('23.185.0.1',(dist/'examples/iqaluit-toronto/index.html').read_text())
+
     def test_url_matches_tool_id(self):
         self.edit(url="/different/")
         with self.assertRaises(ValueError): metadata(self.root)
