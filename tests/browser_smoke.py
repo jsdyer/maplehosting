@@ -22,6 +22,26 @@ with socketserver.TCPServer(('127.0.0.1',0),Handler) as server:
   assert 'Different addresses' in page.locator('#match h3').inner_text()
   page.go_back()
   page.wait_for_function("document.querySelector('#pick-1')?.value==='utoronto.ca'")
+  calls=[]
+  def lookup(route):
+   url=route.request.url
+   calls.append(url)
+   if 'dns.google' in url:
+    answers=[] if 'type=AAAA' in url else [dict(type=1,data='23.185.0.1')]
+    route.fulfill(json=dict(Status=0,Answer=answers))
+   else:
+    route.fulfill(status=503,body='')
+  page.route('https://dns.google/**',lookup)
+  page.route('https://stat.ripe.net/**',lookup)
+  page.fill('#pick-1','https://outside.ca/private?secret=1')
+  assert not calls
+  page.get_by_role('button',name='Check outside.ca now').click()
+  page.locator('.live-result').wait_for()
+  assert len(calls)==3 and 'private' not in ''.join(calls) and 'outside.ca' not in page.url
+  page.locator('#near button',has_text='utoronto.ca').click()
+  assert page.locator('#match .both').count()==1
+  page.get_by_role('button',name='Clear live checks').click()
+  assert page.locator('.live-result').count()==0
   page.fill('#pick-0','Township Langley')
   page.press('#pick-0','ArrowDown');page.press('#pick-0','Enter')
   page.fill('#pick-1','https://langleycity.ca/private?ignore=1');page.press('#pick-1','Enter')

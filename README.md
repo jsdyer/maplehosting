@@ -5,7 +5,7 @@ Find Canadian web names that share a public address or network. Compare two site
 Open https://coolcode.ca/maplehosting/
 
 <!-- coolcode:guide -->
-Compare Iqaluit and the University of Toronto, then choose Same network to find CoolCode. Replace either name by typing a domain or pasting a web address. Switch to the saved evidence or open DNS Lens for a fresh lookup. Shared addresses cannot establish common ownership or data residency.
+Type your own public domain and choose Check now. Pick a saved neighbour to compare addresses, or follow its network. Try Iqaluit and the University of Toronto without a live lookup. A match cannot establish ownership or where data is stored.
 <!-- /coolcode:guide -->
 
 ## Sources and interpretation
@@ -23,6 +23,12 @@ Provider groups are labelled by origin ASN and published network holder. A known
 Start at [the Iqaluit comparison](https://coolcode.ca/maplehosting/examples/iqaluit-toronto/) for a dated example. The three example articles use the December 4, 2026 archive at 19:43 UTC. Their main links pin that capture so the evidence survives monthly changes. The home comparison starts with the latest capture and uses its entire sample independently of the list filters. Its share link pins both names and the capture.
 
 Each dot marks a returned address. Neighbour counts exclude the selected name and count each other name once per level. The same name can match an exact public address, an identical routed prefix and an origin network number. Missing data can hide matches. Select any neighbour to compare it on the right. Swap the names to explore outward. Surprise me favours pairs with an exact address in common.
+
+### Check your own domain
+
+Either picker accepts a public hostname, including one outside Canada. Choose **Check … now** to ask Google Public DNS for A and AAAA records with client subnet disabled. RIPEstat network-info supplies routed blocks and origin network numbers. AS overview supplies holder names when available. Routing checks cover at most 12 addresses and six holder lookups per name. A missing route or failed family can hide matches. Lookups can reflect upstream caches. Compare against the selected dated sample or check the second name too. A saved name can be compared with its own earlier answer. No country is inferred for live results.
+
+Live answers stay in memory during that comparison. Clear live checks or reload to discard them. They never enter the archive, page URL, sample totals, share links or CSV. A pasted path, query or fragment is discarded. Only an explicit check contacts the providers, who can see your connection and the values sent to each. Use only public names. A blocked provider may prevent a check without affecting the saved explorer.
 
 The two search fields suggest saved names and a few familiar institution names. Pasting a URL uses only its host for matching. A www host can have different answers from its parent, so a suggested parent needs an explicit selection. For a host outside the sample, the optional DNS Lens link carries only that host in its URL fragment. Select Compare both in DNS Lens to send fresh web queries to the two resolvers. The comparison never looks up typed names automatically.
 
@@ -54,7 +60,7 @@ python3 scripts/build.py
 
 ## Privacy
 
-Search and filters run locally. Shared URL fragments include search terms and filters. Opening a source query sends the displayed name or address to that source. DNS Lens receives a prefilled name and waits for a click. Public data collection runs in GitHub Actions. The shared CoolCode counter records aggregate page opens, without searches or filter values. The explorer and collector run without Cloudflare changes. To enable shared visit counts and private issue reports, add `maplehosting` to the existing `coolcode-visitor-api` Worker’s `toolList` and deploy it, if not already registered. See the [batch setup notes](https://github.com/jsdyer/jsdyer.github.io/blob/main/docs/tier1-tools.md).
+Suggestions and saved filters run locally. Explicit checks use the external services described above. Shared URL fragments include search terms and filters. Opening a source query sends the displayed name or address to that source. DNS Lens receives a prefilled name and waits for a click. Public data collection runs in GitHub Actions. The shared CoolCode counter records aggregate page opens, without searches or filter values. The explorer and collector run without Cloudflare changes. To enable shared visit counts and private issue reports, add `maplehosting` to the existing `coolcode-visitor-api` Worker’s `toolList` and deploy it, if not already registered. See the [batch setup notes](https://github.com/jsdyer/jsdyer.github.io/blob/main/docs/tier1-tools.md).
 
 ## Software and attribution
 

@@ -1,7 +1,7 @@
 {
   "id": "maplehosting",
   "title": "Maple Hosting Index",
-  "description": "Find Canadian web names that share a public address or network. Compare two sites, follow their neighbours and check what changed in saved DNS answers.",
+  "description": "Look up a public domain and find Canadian sites sharing its IP address, routed block or network. Compare fresh answers with a dated sample and explore older DNS records.",
   "category": "liminal-tools",
   "tags": [
     "maplehosting",
@@ -18,7 +18,10 @@
     "Fastly",
     "Cloudflare",
     "Canadian websites",
-    "Iqaluit"
+    "Iqaluit",
+    "domain lookup",
+    "hosting provider",
+    "shared hosting"
   ],
   "icon": "history",
   "url": "/maplehosting/",
@@ -27,7 +30,7 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "Monthly Google DNS, RIPE RIS and DB-IP Country Lite observations for ranked Tranco names and selected Canadian hosts.",
+    "detail": "Monthly Canadian sample from Google DNS, RIPE RIS and DB-IP Country Lite. Optional browser lookups use Google DNS and RIPEstat and stay separate from archived counts.",
     "cadence": "Monthly"
   },
   "use_cases": [

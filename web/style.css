@@ -101,3 +101,14 @@ button[aria-pressed=true]{background:#275a44;color:white;box-shadow:0 0 0 3px #9
  #pairs .pair-heading h2{font-size:1.6rem}
  #pair-date{margin:.35rem 0}
 }
+
+#pairs { overflow-wrap:anywhere }
+.picker,.sites section { min-width:0 }
+.lookup button,.live-result button,.sites button { max-width:100%;padding:.46rem .7rem;white-space:normal;overflow-wrap:anywhere }
+.lookup small {display:block}
+.lookup button {background:#155d55;margin-bottom:.6rem}
+.suggestions {max-height:11rem}
+.live-result {background:#e4f1eb;border-left:4px solid #186657;padding:1rem;margin-bottom:1rem}
+.live-result button {margin:.25rem .45rem .25rem 0}
+.live-result button+button {background:white;color:#153540}
+#near {scroll-margin-top:1rem}

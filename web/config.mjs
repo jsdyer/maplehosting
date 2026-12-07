@@ -1,6 +1,6 @@
 export default {
   "title": "Maple Hosting Index",
-  "intro": "Pick a .ca name to see which other sites returned the same internet address. Follow a match to the network behind it, or check today’s answers in DNS Lens.",
+  "intro": "Enter your own domain to find Canadian sites that share its public addresses or network. Compare a fresh lookup with the saved sample, or explore two saved sites.",
   "eyebrow": "CANADIAN DOMAINS / NETWORK OBSERVATIONS",
   "accent": "#41614c",
   "tint": "#e4eee7",
